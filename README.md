@@ -1,218 +1,138 @@
-# Trabajo Práctico 1 — Herramienta CLI: `sortx`
+# TUP 2026 - Programación III
 
-**Materia:** Programación III  
-**Profesor:** Alejandro Di Battista
-**Modalidad:** Individual  
-**Entrega:**  8 de ABRIL de 2025 a las 23:59hs
+Resultados del cursado 2026 de Programación III.
 
----
+Este listado muestra, por estudiante, el estado de los trabajos prácticos, los parciales y la condición académica: **Promoción**, **Promoción en suspenso**, **Regular** o **Libre**.
 
-## Descripción
+**Promoción en suspenso** indica que la persona cumple las condiciones académicas para promocionar, pero todavía tiene pendiente alguna condición administrativa.
 
-Desarrollar una herramienta de línea de comandos llamada **`sortx`** que lea un archivo de texto delimitado (CSV, TSV, PSV u otro), ordene sus filas según los criterios indicados, y escriba el resultado.
+Como medida personal, y sin que esto implique un compromiso institucional, mantendré la promoción en suspenso hasta que la persona se presente a rendir el examen final. En esa instancia, se conservará la promoción de la materia.
 
-La herramienta debe ser un único archivo `sortx.cs`, implementado como *file-based program* de C# sin clases auxiliares, usando `record` para la configuración y funciones locales para cada paso del proceso.
+## C7
 
----
+### Promoción
 
-## Sintaxis
-
-```
-sortx [input [output]] [-b|--by campo[:tipo[:orden]]]...
-      [-i|--input input] [-o|--output output]
-      [-d|--delimiter delimitador]
-      [-nh|--no-header] [-h|--help]
-```
-
----
-
-## Opciones
-
-| Opción larga    | Corta  | Descripción |
-|-----------------|--------|-------------|
-| `--by`          | `-b`   | Campo por el que ordenar. Se puede repetir para ordenamiento múltiple. |
-| `--input`       | `-i`   | Archivo de entrada. |
-| `--output`      | `-o`   | Archivo de salida. |
-| `--delimiter`   | `-d`   | Carácter delimitador. Default: `,`. Usar `\t` para tabulación. |
-| `--no-header`   | `-nh`  | Indica que el archivo no tiene fila de encabezado. En ese caso los campos se identifican por su índice numérico (0, 1, 2...). |
-| `--help`        | `-h`   | Muestra la ayuda y termina. |
-
-### Especificación de campo: `campo[:tipo[:orden]]`
-
-Cada valor de `--by` tiene el formato `campo[:tipo[:orden]]`, donde:
-
-- **`campo`** — nombre de la columna (si hay encabezado) o índice numérico desde 0 (si no hay encabezado).
-- **`tipo`** — criterio de comparación:
-  - `alpha` — comparación alfabética (default).
-  - `num` — comparación numérica.
-- **`orden`** — dirección:
-  - `asc` — ascendente (default).
-  - `desc` — descendente.
-
-**Ejemplos de especificación:**
-
-| Expresión            | Significado |
-|----------------------|-------------|
-| `apellido`           | Por `apellido`, alfabético, ascendente |
-| `salario:num`        | Por `salario`, numérico, ascendente |
-| `salario:num:desc`   | Por `salario`, numérico, descendente |
-| `2:num:asc`          | Por columna índice 2, numérico, ascendente (sin encabezado) |
-
----
-
-## Archivos de entrada y salida
-
-- El archivo de entrada puede especificarse como **primer argumento posicional** o con `-i|--input`.
-- El archivo de salida puede especificarse como **segundo argumento posicional** o con `-o|--output`.
-- Si el archivo de entrada **no se especifica**, la herramienta debe leer desde **stdin**.
-- Si el archivo de salida **no se especifica**, la herramienta debe escribir en **stdout**.
-- Esto permite encadenar la herramienta con otros comandos:
-
-```bash
-cat datos.csv | sortx -b apellido > ordenado.csv
+```text
+Legajo  Nombre y Apellido                Prácticos     Parciales
+63387   Sosa Gonella, Luca               🟢🟢🟢🟢🟢🟢   🟢🟢   
+63393   Ritorto, Lucca                   🟢🟢🟢🟢🟢🟢   🟢🟢   
+63447   Suárez, Sofía Celeste            🟢🟢🟢🟢🟢🟢   🟢🟢   
+63399   Lazarte, Gonzalo Romeo           🟢🟢🟢🟢🟢🟢   🟢🟢   
+63457   González Dupuy, Ignacio          🟢🟢🟢🟢🟢🟢   🟢🟢   
+63546   Sosa Paz, Jeremías               🟢🟢🟢🟢🟢🟢   🟢🟢   
+63547   Sosa Paz, José Lisandro          🟢🟢🟢🟢🟢🟢   🟢🟢   
 ```
 
----
+### Promoción en suspenso
 
-## Comportamiento esperado
-
-### Ordenamiento múltiple
-
-Cuando se especifican varios `--by`, se ordenan por el primer campo; en caso de empate, por el segundo, y así sucesivamente.
-
-```bash
-sortx empleados.csv -b departamento -b salario:num:desc
+```text
+Legajo  Nombre y Apellido                Prácticos     Parciales
+61581   Paz, Naim Federico               🟢🟢🟢🟢🟢🟢   🟢🟢   
+63350   Páez Carabajal, Santiago         🟢🟢🟢🟢🟢🟢   🟢🟢   
+63354   Perondi, Luciano                 🟢🟢🟢🟢🟢🟢   🟢🟢   
+63389   Pereyra Petroni, Nicolas         🟢🟢🟢🟢🟢🟢   🟢🟢   
+63396   Gil Garau, Atalía Trinidad       🟢🟢🟢🟢🟢🟢   🟢🟢   
+63397   Vercellone, Tomás                🟢🟢🟢🟢🟢🟢   🟢🟢   
+63419   Coronel, Tomás                   🟢🟢🟢🟢🟢🟢   🟢🟢   
+63456   Ávila Lahr, Joaquín              🟢🟢🟢🟢🟢🟢   🟢🟢   
+63647   Paz, Valentina                   🟢🟢🟢🟢🟢🟢   🟢🟢   
 ```
 
-Ordena por `departamento` alfabéticamente; dentro de cada departamento, por `salario` de mayor a menor.
+### Regular
 
-### Sin encabezado
-
-Con `--no-header`, no se toma la primera fila como encabezado y los campos se referencian por índice:
-
-```bash
-sortx datos.csv -nh -b 2:num:desc
+```text
+Legajo  Nombre y Apellido                Prácticos     Parciales
+61490   Valdez Bustamante, Tomás         🟢🟢🔴🟢🟢🔴   🟡🟢   
+63174   Jerez, Luciano Germán            🟢🟢🟢🟢🟢🟢   🟢🔴   
+63208   Rosconi, Ignacio Federico        🔴🟢🔴🔴🟢🟢   🟡⚪   
+63241   Cortez, Josías                   🟢🟢🟢🟢🟢🟢   🟢🟡   
+63268   Condori, Karina Edith            🟢🟢🟢🟢🟢🟢   🟡🔴   
+63402   Condori, Nahuel Ariel            🟢🟢🟢🟢🟢🟢   🟢🔴   
+63420   Pereyra, Valentina Nazaret       🔴🟢🔴🔴🟢🟢   🟡🟢   
+63700   Jiménez, Nelson Maximiliano      🟢🟢🟢🟢🟢🟢   🟢⚪   
+63776   Fuensalida, Ulises Nahuel        🟢🟢🟡🟡🟢🟢   🟢⚪   
 ```
 
-La primera fila es un dato más y se ordena junto con el resto. La salida tampoco incluye encabezado.
+### Libre
 
-### Con encabezado (comportamiento default)
+```text
+Legajo  Nombre y Apellido                Prácticos     Parciales
+61577   González, Lucas Alfredo          🟢🔴🔴🔴🟡🔴   🟢⚪   
+63211   Montero, Luca                    🟢🟢🔴🔴🟡🔴   🟢⚪   
+63415   Chávez, Lucas Francisco          🔴🔴🔴🔴🔴🔴   🟢⚪   
+```   
 
-La primera fila se preserva en la salida como encabezado, independientemente del ordenamiento.
 
-### Delimitador
+## C9   
 
-```bash
-sortx datos.tsv -d "\t" -b nombre
-sortx datos.psv -d "|"  -b nombre
+### Promoción
+
+```text
+Legajo  Nombre y Apellido                Prácticos     Parciales
+61026   Thompson, María José             🟢🟢🟢🟢🟢🟢   🟢🟢   
+61489   Gómez, Tomás                     🟢🟢🟢🟢🟢🟢   🟢🟢   
+63182   González Rojas, Emmanuel         🟢🟢🟢🟢🟢🟢   🟢🟢   
+63207   Saravia, César Nahum             🟢🟢🟢🟢🟢🟢   🟢🟢   
+63218   Cortés, Guillermo Augusto        🟢🟢🟢🟢🟢🟢   🟢🟢   
+63297   Lezana, Juan Ignacio             🟢🟢🟢🟢🟢🟢   🟢🟢   
+63300   Álvarez, Hernán Fabricio         🟢🟢🟢🟢🟢🟢   🟢🟢   
+63313   Ávila Puntano, Benjamín          🟢🟢🟢🟢🟢🟢   🟢🟢   
+63341   Carrer, Juan Cruz                🟢🟢🟢🟢🟢🟢   🟢🟢   
+63388   López, Leandro Joel              🟢🟢🟢🟢🟢🟢   🟢🟢   
+63494   Medina, Lourdes Natalia          🟢🟢🟢🟢🟢🟢   🟢🟢   
+63717   González, Octavio                🟢🟢🟢🟢🟢🟢   🟢🟢   
+63737   Galván, Rocío Julieta            🟢🟢🟢🟢🟢🟢   🟢🟢   
 ```
 
----
+### Promoción en suspenso
 
-## Ejemplos de uso
-
-```bash
-# Ordenar por apellido (alfabético, ascendente)
-sortx empleados.csv -b apellido
-
-# Ordenar por salario descendente y guardar en archivo
-sortx empleados.csv resultado.csv -b salario:num:desc
-
-# Múltiples criterios
-sortx empleados.csv -b departamento -b salario:num:desc -o resultado.csv
-
-# Con opciones explícitas
-sortx -i empleados.csv -o resultado.csv -b apellido
-
-# TSV sin encabezado, ordenar por columna 1 (segunda columna)
-sortx datos.tsv -d "\t" -nh -b 1:alpha:asc
-
-# Usando redirección
-cat empleados.csv | sortx -b apellido > ordenado.csv
-
-# Ayuda
-sortx --help
+```text
+Legajo  Nombre y Apellido                Prácticos     Parciales
+63150   Carlino, Joaquín                 🟢🟢🟢🟢🟢🟢   🟢🟢   
+63213   Marina Noguera, Morena Giovann   🟢🟢🟢🟢🟢🟢   🟢🟢   
+63216   Sánchez, Sofía Micaela           🟢🟢🟢🟢🟢🟢   🟢🟢   
+63219   Lazarte, Sergio Fabricio         🟢🟢🟢🟢🟢🟢   🟢🟢   
+63220   Pérez Del Rien, Valentina        🟢🟢🟢🟢🟢🟢   🟢🟢   
+63231   Herrera, Rocío Tatiana           🟢🟢🟢🟢🟢🟢   🟢🟢   
+63234   Molina, Lázaro Exequiel          🟢🟢🟢🟢🟢🟢   🟢🟢   
+63266   Decima, Juan Cruz                🟢🟢🟢🟢🟢🟢   🟢🟢   
+63412   Morán, Facundo Martín            🟢🟢🟢🟢🟢🟢   🟢🟢   
+63493   Busnelli, Bruno                  🟢🟢🟢🟢🟢🟢   🟢🟢   
 ```
 
----
+### Regular
 
-## Diseño requerido
-
-El programa debe seguir el siguiente pipeline, implementando cada paso como una función local independiente:
-
-```
-1. ParseArgs      → leer la configuración desde los argumentos
-2. ReadInput      → leer el texto desde el archivo o stdin
-3. ParseDelimited → convertir el texto en una lista de filas (lista de diccionarios)
-4. SortRows       → ordenar las filas según los criterios configurados
-5. Serialize      → convertir las filas ordenadas de vuelta a texto
-6. WriteOutput    → escribir en el archivo de salida o stdout
-```
-
-El punto de entrada (`try/catch` principal) debe limitarse a invocar estas funciones en orden, sin lógica adicional.
-
-### Modelo de configuración
-
-Se debe definir un `record` con al menos los siguientes datos:
-
-```csharp
-record SortField(string Name, bool Numeric, bool Descending);
-
-record AppConfig(
-    string?         InputFile,
-    string?         OutputFile,
-    string          Delimiter,
-    bool            NoHeader,
-    List<SortField> SortFields
-);
+```text
+Legajo  Nombre y Apellido                Prácticos     Parciales
+61057   Getar, Thomas                    🟢🟢🟢🔴🟢🔴   🟡⚪   
+61161   González, Thomas Ezequiel        🟢🟢🔴🟢🟢🔴   🟡⚪   
+61641   Figueroa, Nahuel Ramón           🟢🟢🟢🔴🟢🔴   🟡⚪   
+61801   Benega, Maximiliano Abraham      🟢🟢🟢🟢🟢🟢   🟡🟢   
+63137   Díaz, José Simón                 🟢🟢🔴🟢🟢🟢   🟡🟢   
+63217   Altamiranda Borquez, Bian        🟢🔴🔴🔴🟢🟢   🟢⚪   
+63222   Bajre Martínez, Julián           🟢🟢🟢🟢🟢🟢   🟡🟢   
+63232   Roldan, Enzo Joaquín             🟢🟢🟢🔴🟢🔴   🟡⚪   
+63345   García, Franco Tomás             🔴🟢🟢🟢🟢🟢   🟢🟢   
+63385   Almaraz Sintora, Nahuel          🟢🟢🟢🟢🟢🟢   🟢🔴   
+63418   Miranda, Gonzalo Emanuel         🟢🟢🟢🟢🟢🟢   🟡🟢   
+63425   Holmquist, Jeremy                🟢🟢🔴🔴🟢🔴   🟡⚪   
+63461   Cativa, Facundo Simón            🟢🟢🔴🔴🟢🔴   🟢⚪   
+64016   Cura, Rocío Aylen                🔴🟢🟢🔴🟢🔴   🟡⚪   
 ```
 
----
+### Libre
 
-## Archivo de prueba
+```text
+Legajo  Nombre y Apellido                Prácticos     Parciales
+61907   Kargachin, Guadalupe             🔴🔴🔴🔴🔴🔴   🟡⚪   
+62844   Guzmán, Luciano Leonel           🔴🟢🟢🔴🟡🔴   🟢⚪   
+63205   Navarro Aragón, Facundo          🔴🔴🔴🔴🔴🔴   🟢⚪   
+```   
 
-Para verificar el funcionamiento, utilizar el siguiente `empleados.csv`:
 
-```csv
-nombre,apellido,edad,salario,departamento
-Carlos,García,35,85000,Ingeniería
-Ana,Martínez,28,72000,Diseño
-Luis,Rodríguez,42,120000,Gerencia
-María,López,31,88000,Ingeniería
-Pedro,Sánchez,25,65000,Diseño
-Laura,González,38,95000,Gerencia
-```
+> Referencias:
+> * En **Prácticos**, cada icono representa un trabajo práctico: 🟢 presentado, 🟡 rechazado, 🔴 no presentado.
+> * En **Parciales**, el primer icono corresponde al primer parcial y el segundo al segundo parcial: 🟢 promoción, 🟡 regular, 🔴 desaprobado, ⚪ no corresponde.
 
-### Casos de prueba mínimos
-
-| Comando | Resultado esperado |
-|---|---|
-| `sortx empleados.csv -b apellido` | Filas ordenadas por apellido A→Z |
-| `sortx empleados.csv -b salario:num:desc` | De mayor a menor salario |
-| `sortx empleados.csv -b departamento -b salario:num:desc` | Por depto, dentro por salario desc |
-| `sortx empleados.csv -b apellido:alpha:asc -o salida.csv` | Genera `salida.csv` |
-| `cat empleados.csv \| sortx -b apellido` | Mismo resultado, leyendo desde stdin |
-| `sortx empleados.csv -b columnaInexistente` | Error en stderr, código de salida ≠ 0 |
-| `sortx --help` | Muestra ayuda y termina con código 0 |
-
----
-
-## Entrega
-
-- Archivo `sortx.cs` completo.
-
-> [!NOTE]
-> Si bien el comando `sortx` se menciona para ilustrar el uso, la entrega es un archivo `sortx.cs` que se compila y ejecuta con `dotnet run sortx.cs -- [args]`. 
-> No es necesario generar un ejecutable separado.
-
-> [!TIP]
-> Como se crea el ambiente de desarrollo:
-> [Ver Instrucciones de creacion del ambiente de desarrollo](./como-crear-entorno-desarrollo.md)
-
-> [!TIP]
-> Como entregar el trabajo:
-> [Ver Instrucciones de entrega](./como-entregar-practico.md)
-
-> [!TIP]
-> Como conseguir GitHub Copilot:
-> [Ver Instrucciones para conseguir GitHub Copilot](./como-conseguir-github-copilot.md)
+> Nota 1: Los resultados pueden actualizarse. Ante cualquier duda, consulte con el docente a cargo.
+> Nota 2: Como se rinde el final? Se debe realizar y defender la siguiente Aplicacion Web [Sistema de agenda de contactos con historial de comunicaciones](examen-final.md)
